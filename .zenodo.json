@@ -1,0 +1,10 @@
+{
+  "title": "gama-lite: hybrid Bosnian RAG with deterministic ELIZA verification and canonical tool SFT for a 2.4B model",
+  "upload_type": "publication",
+  "publication_type": "report",
+  "version": "1.0.0",
+  "license": "cc-by-4.0",
+  "creators": [{"name": "Šuster, Renato", "affiliation": "GAMA TRADE d.o.o., Bosnia and Herzegovina"}],
+  "keywords": ["Bosnian","RAG","hybrid retrieval","BM25","Qdrant","ELIZA","deterministic verification","tool calling","small language models","reproducibility"],
+  "related_identifiers": [{"identifier": "https://github.com/gamai-io/gama-lite", "relation": "isSupplementTo", "scheme": "url"}]
+}

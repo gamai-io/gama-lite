@@ -1,0 +1,56 @@
+{
+  "_notes": {
+    "purpose": "gama-lite offline paket: mali GGUF model + Qdrant RAG + ELIZA-BOX verifier",
+    "resources_target": {"ram_gb": 8, "vram_gb": 6, "disk_gb": 100},
+    "prompt_format": "RAG v3: INSTR + ID: <cid> + Pitanje: <q> + Tekst: <text> (vidi gama_lite/orchestrator.py INSTR)",
+    "embedder_choice": "bge-m3 1024d CLS (isti prostor kao gama_bhs_massive_v1/v2, Qdrant vec postojeci endpoint :8064 sa modelom bge-m3). bh-embed-118m-bs je 384d (BertModel, 512 max) i moze kao offline CPU alternativa — tada Qdrant kolekcija mora biti 384d (npr. Matryoshka/projekcija) ili koristi zasebnu kolekciju.",
+    "qdrant_bq": "Kolekcija gama_bhs_massive_v2 (1024d, Cosine) se jos ne mora postojati na serveru (30.12.2026. provjereno: ne postoji). Preporuka za 100GB disk / 8GB RAM: vectors on_disk=true, payload on_disk=true, binary quantization (BQ) sa always_ram=false + rescoring (oversampling 2-3x) ili scalar int8; HNSW on_disk. Upis i pretraga moraju biti u istom vektorskom prostoru (bge-m3 CLS, L2-normalizovano).",
+    "llm_local": "llama.cpp server se pokrece lokalno: llama-server -m <gguf> --host 127.0.0.1 --port 8904 -c 4096 -ngl 99 (GPU) ili -ngl 0 (CPU). Modeli: bschat-1.2b-Q4_K_M.gguf (745 MB, CPU ~13 tok/s na 4 threada), Q8_0 (1.3 GB), bschat-24b-Q4_K_M.gguf (1.4 GB), Q8_0 (2.3 GB).",
+    "llm_api": "chat = OpenAI /v1/chat/completions (default; llama.cpp server); completion = llama.cpp /completion sa sirovim RAG v3 promptom (bez chat template)."
+  },
+  "embedder": {
+    "mode": "http",
+    "url": "http://127.0.0.1:8064/v1/embeddings",
+    "model": "bge-m3",
+    "dim": 1024,
+    "pooling": "cls",
+    "normalize": true,
+    "timeout_s": 30,
+    "local_model_path": "/root/.cache/huggingface/hub/models--BH-Language-AI--bh-embed-118m-bs/snapshots/bdfe4089c383413d6b67b2864004c75c2c172fd6",
+    "local_dim": 384
+  },
+  "qdrant": {
+    "url": "http://127.0.0.1:6333",
+    "collection": "gama_bhs_massive_v2",
+    "vector_name": null,
+    "vector_size": 1024,
+    "distance": "Cosine",
+    "top_k": 5,
+    "timeout_s": 30,
+    "bq": {
+      "enabled": true,
+      "always_ram": false,
+      "rescore": true,
+      "oversampling": 2.0,
+      "note": "Konfiguracija za buducu kolekciju gama_bhs_massive_v2; gama-lite je ne mijenja, samo cita."
+    }
+  },
+  "llm": {
+    "mode": "http",
+    "api": "chat",
+    "url": "http://127.0.0.1:8904/v1/chat/completions",
+    "completion_url": "http://127.0.0.1:8904/completion",
+    "model": "bschat-1.2b-Q4_K_M",
+    "gguf_path": "/root/work/bschat/publish-v4/bschat-1.2b-Q4_K_M.gguf",
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "max_tokens": 128,
+    "timeout_s": 120,
+    "system": ""
+  },
+  "verifier": {
+    "refusal": "Nema odgovora u tekstu.",
+    "min_overlap": 0.5,
+    "require_citation": true
+  }
+}

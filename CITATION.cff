@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use this report, code, or dataset, please cite this repository and the Zenodo record."
+title: "gama-lite: hybrid Bosnian RAG with deterministic ELIZA verification and canonical tool SFT for a 2.4B model"
+type: report
+version: 1.0.0
+date-released: 2026-12-31
+authors:
+  - name: "Šuster, Renato"
+    affiliation: "GAMA TRADE d.o.o., Bosnia and Herzegovina"
+license: Apache-2.0
+repository-code: "https://github.com/gamai-io/gama-lite"
