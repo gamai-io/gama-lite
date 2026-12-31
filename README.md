@@ -2,6 +2,9 @@
 
 [![License: Apache-2.0](https://img.shields.io/badge/code-Apache--2.0-blue)](LICENSE)
 [![Report: CC BY 4.0](https://img.shields.io/badge/report-CC%20BY%204.0-lightgrey)](docs/STAGE_C_REPORT.md)
+[![Zenodo DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25839416.svg)](https://doi.org/10.5281/zenodo.25839416)
+
+**Article:** https://dev.to/renatoschustdot/gama-lite-hybrid-bosnian-rag-deterministic-eliza-verification-and-canonical-tool-sft-1cem · **Zenodo DOI:** [10.5281/zenodo.25839416](https://doi.org/10.5281/zenodo.25839416)
 
 Engineering report, reproducible scripts, a small offline RAG orchestrator (`gama_lite`) and a synthetic canonical tool-call dataset for a Bosnian/BCS from-scratch 2.4B model. **Scope and caveats are stated explicitly** — this is a measured engineering artifact, not a state-of-the-art claim.
 
